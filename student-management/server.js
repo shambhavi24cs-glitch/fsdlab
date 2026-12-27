@@ -44,6 +44,24 @@ app.post('/api/students', async (req, res) => {
 });
 
 
+// READ all
+app.get('/api/students', async (req, res) => {
+
+    const students = await Student.find().sort('usn');
+
+    res.json(students);
+
+});
+
+// READ one
+app.get('/api/students/:id', async (req, res) => {
+
+    const s = await Student.findById(req.params.id);
+
+    s ? res.json(s) : res.status(404).json({ error: 'Not found' });
+
+});
+
 // ===============================
 // UPDATE - Update student details
 // ===============================
